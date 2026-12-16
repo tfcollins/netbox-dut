@@ -1,0 +1,14 @@
+{# A radio choice field in NetBox's form-row layout (label left, inline radios, help text under). #}
+<div class="row mb-3{% if field.errors %} has-errors{% endif %}">
+  <div class="col-sm-3 text-lg-end"><span class="col-form-label d-inline-block fw-bold{% if field.field.required %} required{% endif %}">{{ field.label }}</span></div>
+  <div class="col pt-2" role="radiogroup" aria-describedby="{{ field.auto_id }}_helptext">
+    {% for r in field %}
+      <div class="form-check form-check-inline">
+        <input type="radio" class="form-check-input" name="{{ r.data.name }}" value="{{ r.data.value }}" id="{{ r.id_for_label }}"{% if r.data.selected %} checked{% endif %}>
+        <label class="form-check-label" for="{{ r.id_for_label }}">{{ r.choice_label }}</label>
+      </div>
+    {% endfor %}
+    {% if field.errors %}<div class="form-text text-danger" role="alert">{{ field.errors|join:" " }}</div>{% endif %}
+    <span class="form-text d-block" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</span>
+  </div>
+</div>

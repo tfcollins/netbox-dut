@@ -1,0 +1,639 @@
+{
+  "v": 1,
+  "types": [
+    {
+      "key": "apc",
+      "label": "APC PDU (SNMP)",
+      "fields": [
+        {
+          "param": "address",
+          "prompt": "PDU hostname or IP",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "outlet",
+          "prompt": "Outlet number",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "cyberpower",
+      "label": "CyberPower PDU (SNMP)",
+      "fields": [
+        {
+          "param": "address",
+          "prompt": "PDU hostname or IP",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "outlet",
+          "prompt": "Outlet number",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "deditec",
+      "label": "Deditec relay card",
+      "fields": [
+        {
+          "param": "match",
+          "prompt": "udev ID_PATH of the USB device",
+          "kind": "match",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "index",
+          "prompt": "Relay number",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "eth008",
+      "label": "Robot Electronics ETH008 relay",
+      "fields": [
+        {
+          "param": "host",
+          "prompt": "Device hostname or IP",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "index",
+          "prompt": "Relay number",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "gpio",
+      "label": "Sysfs GPIO (by index)",
+      "fields": [
+        {
+          "param": "index",
+          "prompt": "GPIO number",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "gpio-matched",
+      "label": "Sysfs GPIO (by chip ID_PATH)",
+      "fields": [
+        {
+          "param": "match",
+          "prompt": "udev ID_PATH of the GPIO chip",
+          "kind": "match",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "pin",
+          "prompt": "Pin on that chip",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "hid-relay",
+      "label": "USB HID relay",
+      "fields": [
+        {
+          "param": "match",
+          "prompt": "udev ID_PATH of the USB device",
+          "kind": "match",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "index",
+          "prompt": "Relay number",
+          "kind": "int",
+          "default": "1",
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "homeassistant",
+      "label": "Home Assistant switch",
+      "fields": [
+        {
+          "param": "entity_id",
+          "prompt": "Home Assistant entity_id, e.g. switch.lab_outlet_1",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "delay",
+          "prompt": "Seconds between off and on in a power cycle (blank: 5)",
+          "kind": "float",
+          "default": "",
+          "choices": null,
+          "scope": "device"
+        }
+      ],
+      "env": [
+        "HOMEASSISTANT_URL",
+        "HOMEASSISTANT_TOKEN"
+      ]
+    },
+    {
+      "key": "http-output",
+      "label": "HTTP-controlled output",
+      "fields": [
+        {
+          "param": "url",
+          "prompt": "URL to send the on/off request to",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "body_asserted",
+          "prompt": "Request body to switch on",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "body_deasserted",
+          "prompt": "Request body to switch off",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "method",
+          "prompt": "HTTP method",
+          "kind": "str",
+          "default": "PUT",
+          "choices": null,
+          "scope": "device"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "kasa",
+      "label": "TP-Link Kasa plug / strip",
+      "fields": [
+        {
+          "param": "host",
+          "prompt": "Kasa device hostname or IP",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "outlets",
+          "prompt": "Strip socket(s): index or alias, comma-separated (blank = all / single plug)",
+          "kind": "str",
+          "default": "",
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": [
+        "KASA_USERNAME",
+        "KASA_PASSWORD"
+      ]
+    },
+    {
+      "key": "laa",
+      "label": "Linaro Automation Appliance",
+      "fields": [
+        {
+          "param": "laa_identity",
+          "prompt": "LAA identity",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "lxa-iobus",
+      "label": "LXA IOBus PIO",
+      "fields": [
+        {
+          "param": "host",
+          "prompt": "IOBus server host:port",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "node",
+          "prompt": "IOBus node name",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "pin",
+          "prompt": "Pin name, e.g. OUT0",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "modbus",
+      "label": "Modbus/TCP coil",
+      "fields": [
+        {
+          "param": "host",
+          "prompt": "Device hostname or IP",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "coil",
+          "prompt": "Coil number",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "network-pdu",
+      "label": "labgrid NetworkPowerPort (Gude, NETIO, Raritan, Eaton, ...)",
+      "fields": [
+        {
+          "param": "model",
+          "prompt": "Backend model",
+          "kind": "str",
+          "default": null,
+          "choices": [
+            "apc",
+            "digipower",
+            "digitalloggers_http",
+            "digitalloggers_restapi",
+            "eaton",
+            "eg_pms2_network",
+            "eth008",
+            "gude",
+            "gude24",
+            "gude8031",
+            "gude8225",
+            "gude8316",
+            "mfi_mpower",
+            "netio",
+            "netio_kshell",
+            "pe6216",
+            "poe_mib",
+            "poe_netgear_plus",
+            "raritan",
+            "rest",
+            "sentry",
+            "shelly_gen1",
+            "shelly_gen2",
+            "siglent",
+            "simplerest",
+            "tinycontrol",
+            "tinycontrol_tcpdu",
+            "tplink",
+            "ubus"
+          ],
+          "scope": "device"
+        },
+        {
+          "param": "host",
+          "prompt": "PDU hostname, IP, or URL",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "index",
+          "prompt": "Outlet index",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "onewire",
+      "label": "1-Wire PIO",
+      "fields": [
+        {
+          "param": "host",
+          "prompt": "OWFS server hostname or IP",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "path",
+          "prompt": "1-Wire path, e.g. 29.7D6913000000/PIO.0",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "pdudaemon",
+      "label": "PDUDaemon",
+      "fields": [
+        {
+          "param": "host",
+          "prompt": "PDUDaemon hostname or IP",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "pdu",
+          "prompt": "PDU name in PDUDaemon",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "index",
+          "prompt": "Outlet index",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "scpi",
+      "label": "SCPI bench supply (LAN, e.g. Keysight E36233A)",
+      "fields": [
+        {
+          "param": "host",
+          "prompt": "Supply hostname or IP",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "channels",
+          "prompt": "Output channel(s), comma-separated, e.g. 1,2",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "sigrok",
+      "label": "Bench supply via sigrok",
+      "fields": [
+        {
+          "param": "match",
+          "prompt": "udev ID_PATH of the USB device",
+          "kind": "match",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "driver",
+          "prompt": "sigrok driver, e.g. korad-kaxxxxp",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "channel_group",
+          "prompt": "Channel group (blank = default)",
+          "kind": "str",
+          "default": "",
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "sispm",
+      "label": "Gembird SiS-PM USB power strip",
+      "fields": [
+        {
+          "param": "match",
+          "prompt": "udev ID_PATH of the USB device",
+          "kind": "match",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "index",
+          "prompt": "Socket number (0-based)",
+          "kind": "int",
+          "default": "0",
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "tasmota",
+      "label": "Tasmota plug (MQTT)",
+      "fields": [
+        {
+          "param": "host",
+          "prompt": "MQTT broker hostname or IP",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "avail_topic",
+          "prompt": "Availability topic, e.g. tele/plug1/LWT",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "power_topic",
+          "prompt": "Command topic, e.g. cmnd/plug1/POWER",
+          "kind": "str",
+          "default": "",
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "status_topic",
+          "prompt": "Status topic, e.g. stat/plug1/POWER",
+          "kind": "str",
+          "default": "",
+          "choices": null,
+          "scope": "device"
+        }
+      ],
+      "env": [
+        "TASMOTA_USERNAME",
+        "TASMOTA_PASSWORD"
+      ]
+    },
+    {
+      "key": "usb-hub",
+      "label": "USB hub port (uhubctl)",
+      "fields": [
+        {
+          "param": "match",
+          "prompt": "udev ID_PATH of the hub",
+          "kind": "match",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "index",
+          "prompt": "Hub port number",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "vesync",
+      "label": "VeSync smart plug",
+      "fields": [
+        {
+          "param": "outlet_names",
+          "prompt": "VeSync outlet name(s), comma-separated",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        }
+      ],
+      "env": [
+        "VESYNC_USERNAME",
+        "VESYNC_PASSWORD"
+      ]
+    },
+    {
+      "key": "waveshare-modbus",
+      "label": "Waveshare Modbus/TCP relay",
+      "fields": [
+        {
+          "param": "host",
+          "prompt": "Device hostname or IP",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "coil",
+          "prompt": "Relay number",
+          "kind": "int",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    },
+    {
+      "key": "ykush",
+      "label": "Yepkit YKUSH hub port",
+      "fields": [
+        {
+          "param": "serial",
+          "prompt": "YKUSH serial number",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "device"
+        },
+        {
+          "param": "index",
+          "prompt": "Port number (1-3)",
+          "kind": "str",
+          "default": null,
+          "choices": null,
+          "scope": "outlet"
+        }
+      ],
+      "env": []
+    }
+  ]
+}

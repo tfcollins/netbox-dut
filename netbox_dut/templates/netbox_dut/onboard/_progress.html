@@ -1,0 +1,25 @@
+{# Five named steps; completed ones are links. "check again" marks a step an earlier change may affect. #}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<nav aria-label="Add board steps">
+  <ol class="dut-steps list-unstyled d-flex flex-wrap gap-2 mb-0">
+    {% for s in progress %}
+      <li class="dut-step dut-step-{{ s.state }}">
+        {% if s.url %}<a href="{{ s.url }}" class="text-reset text-decoration-none">{% endif %}
+        <span class="badge {% if s.state == 'current' %}bg-primary text-white{% elif s.state == 'done' %}bg-green text-white{% elif s.state == 'stale' %}bg-warning text-dark{% else %}bg-secondary-lt{% endif %} me-1">
+          {% if s.state == 'done' %}<i class="mdi mdi-check" aria-hidden="true"></i>{% else %}{{ s.n }}{% endif %}
+        </span>
+        <span class="{% if s.state == 'current' %}fw-bold{% endif %}">{{ s.title }}</span>
+        {% if s.state == 'stale' %}<span class="text-warning small">(check again)</span>{% endif %}
+        {% if s.url %}</a>{% endif %}
+        {% if not forloop.last %}<i class="mdi mdi-chevron-right text-muted ms-1" aria-hidden="true"></i>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>
+<form method="post" action="{% url 'plugins:netbox_dut:add_board_reset' %}" class="d-inline">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-sm btn-outline-danger" title="Forget every answer and begin again">
+    <i class="mdi mdi-restart" aria-hidden="true"></i> Start over
+  </button>
+</form>
+</div>

@@ -1,0 +1,54 @@
+name: docs
+
+# Builds the MkDocs site from docs/ and, on main, publishes it with GitHub Pages:
+# https://tfcollins.github.io/netbox-dut/
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "mkdocs.yml", ".github/workflows/docs.yml"]
+  pull_request:
+    paths: ["docs/**", "mkdocs.yml", ".github/workflows/docs.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Keep real network details out of the site
+        # Examples use the documentation ranges (192.0.2.0/24, 198.51.100.0/24), never private
+        # addresses or home directories.
+        run: |
+          if grep -rnE '\b10\.[0-9]+\.[0-9]+\.[0-9]+|\b192\.168\.|\b172\.(1[6-9]|2[0-9]|3[01])\.|/home/[a-z]' docs mkdocs.yml --exclude-dir=superpowers; then
+            echo "::error::private addresses or home paths in the published docs (see matches above)"; exit 1
+          fi
+      - name: Build
+        run: NO_MKDOCS_2_WARNING=1 uvx --with 'mkdocs-material>=9.5,<10' 'mkdocs>=1.6,<2' build --strict -d site
+      - name: Upload the site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,20 @@
+<div class="card">
+  <h2 class="card-header">Board</h2>
+  <table class="table table-hover attr-table">
+    {% if board %}
+    <tr><th scope="row">Board</th><td><a href="{{ board.get_absolute_url }}">{{ board }}</a></td></tr>
+    <tr><th scope="row">Setup</th><td>{% if board.setup %}<a href="{{ board.setup.get_absolute_url }}">{{ board.setup }}</a>{% else %}<span class="text-muted">&mdash;</span>{% endif %}</td></tr>
+    <tr><th scope="row">State</th><td>{{ board.get_state_display }}</td></tr>
+    <tr><th scope="row">Exporter host</th><td>{% if board.exporter_host %}<a href="{{ board.exporter_host.get_absolute_url }}">{{ board.exporter_host }}</a>{% else %}<span class="text-muted">&mdash;</span>{% endif %}</td></tr>
+    {% else %}
+    <tr><th scope="row">Board</th><td class="text-muted">No board record yet</td></tr>
+    {% endif %}
+    {% include "netbox_dut/_checks.html" %}
+    <tr><th scope="row">Open proposals</th><td>
+      {% for p in open_proposals %}<div><a href="{{ p.get_absolute_url }}">{{ p.summary|default:p.fingerprint }}</a></div>{% empty %}<span class="text-muted">None</span>{% endfor %}
+    </td></tr>
+    {% if coordinator_place_url %}
+    <tr><th scope="row">Coordinator</th><td><a href="{{ coordinator_place_url }}" target="_blank" rel="noopener">Place {{ object.name|default:board.device.name }}</a></td></tr>
+    {% endif %}
+  </table>
+</div>

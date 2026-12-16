@@ -1,0 +1,87 @@
+{% load form_helpers %}
+{% for s in form.sections %}
+  <fieldset class="card mb-3 dut-section dut-section-{{ s.kind }}">
+    <legend class="card-header fs-4 mb-0">{{ s.title }}{% if s.optional %} <span class="badge bg-secondary-lt">optional</span>{% endif %}</legend>
+    <div class="card-body">
+      {% if s.optional %}
+        {% if s.kind == 'power' %}{% render_field form.power_use %}{% elif s.kind == 'uart' %}{% render_field form.uart_use %}{% elif s.kind == 'jtag' %}{% render_field form.jtag_use %}{% elif s.kind == 'sd' %}{% render_field form.sd_use %}{% else %}{% render_field form.ethernet_use %}{% endif %}
+      {% endif %}
+      {% include 'netbox_dut/onboard/_messages.html' with notes=s.messages acks=form.acks %}
+
+      {% if s.kind == 'power' %}
+        {% render_field form.power_port %}
+        <div class="dut-mode">
+          {% include 'netbox_dut/onboard/_radio.html' with field=form.power_mode %}
+          <div class="dut-choice-block dut-mode-outlet">
+            {% render_field form.power_outlet %}
+          </div>
+          <div class="dut-choice-block dut-mode-new dut-plug">
+            {% render_field form.power_plug_name %}
+            {% render_field form.power_plug_device_type %}
+            {% render_field form.power_plug_type %}
+            {% for t in form.plug_types %}
+              <div class="dut-plug-type dut-plug-type-{{ t.key }}">
+                {% for f in t.bound %}{% render_field f %}{% endfor %}
+                <div class="row mb-3"><div class="col-sm-3"></div><div class="col">
+                  <div class="alert alert-info mb-0"><i class="mdi mdi-key-variant" aria-hidden="true"></i>
+                  <div>{% if t.env %}The PC will need {% for e in t.env %}<code>{{ e }}</code>{% if not forloop.last %}, {% endif %}{% endfor %} in its environment file. Only the names are shown; values never go into NetBox.{% else %}{{ t.label }} needs no environment variables on the PC.{% endif %}</div>
+                  </div>
+                </div></div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+      {% elif s.kind == 'uart' %}
+        {% render_field form.uart_port %}
+        {% if form.uart_options is not None %}{% render_field form.uart_path %}{% endif %}
+        {% render_field form.uart_path_typed %}
+
+      {% elif s.kind == 'jtag' %}
+        {% render_field form.jtag_port %}
+        {% render_field form.jtag_serial %}
+
+      {% elif s.kind == 'sd' %}
+        {% render_field form.sd_port %}
+        {% render_field form.sd_mux %}
+        <div class="dut-new-mux">
+          <div class="text-secondary small mb-2 offset-sm-3 ps-2">This mux is not in NetBox yet: the wizard adds it with an interface named DUT.</div>
+          {% render_field form.sd_mux_name %}
+          {% render_field form.sd_mux_device_type %}
+        </div>
+        <div class="dut-new-mux-typed">
+          <div class="text-secondary small mb-2 offset-sm-3 ps-2">The scan did not list it, so also type:</div>
+          {% render_field form.sd_serial %}
+          {% render_field form.sd_sdmux_path %}
+          {% render_field form.sd_boot_partition %}
+        </div>
+
+      {% elif s.kind == 'ethernet' %}
+        {% render_field form.ethernet_port %}
+        <div class="row mb-3">
+          <div class="col-sm-3 text-lg-end"><label for="{{ form.ethernet_prefix.id_for_label }}" class="col-form-label">{{ form.ethernet_prefix.label }}</label></div>
+          <div class="col">
+            <div class="d-flex gap-2">
+              <div class="flex-grow-1">{{ form.ethernet_prefix }}</div>
+              <button type="button" class="btn btn-outline-primary text-nowrap"
+                      hx-get="{% url 'plugins:netbox_dut:add_board_next_free' 0 %}"
+                      hx-target="#dut-address" hx-swap="innerHTML"
+                      hx-on:htmx:config-request="event.detail.path = event.detail.path.replace(/\/0\/$/, '/' + (document.getElementById('{{ form.ethernet_prefix.id_for_label }}').value || '0') + '/')">
+                <i class="mdi mdi-auto-fix" aria-hidden="true"></i> Next free
+              </button>
+            </div>
+            <span class="form-text">{{ form.ethernet_prefix.help_text }}</span>
+          </div>
+        </div>
+        <div class="row mb-3{% if form.ethernet_address.errors %} has-errors{% endif %}">
+          <div class="col-sm-3 text-lg-end"><label for="{{ form.ethernet_address.id_for_label }}" class="col-form-label{% if form.ethernet_address.field.required %} required{% endif %}">{{ form.ethernet_address.label }}</label></div>
+          <div class="col">
+            <div id="dut-address">{{ form.ethernet_address }}</div>
+            {% if form.ethernet_address.errors %}<div class="form-text text-danger" role="alert">{{ form.ethernet_address.errors|join:" " }}</div>{% endif %}
+            <span class="form-text">{{ form.ethernet_address.help_text }}</span>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </fieldset>
+{% endfor %}

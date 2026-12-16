@@ -1,0 +1,32 @@
+{% extends 'base/layout.html' %}
+{% load form_helpers %}
+
+{% block title %}Add board: {{ title }}{% endblock %}
+
+{% block content %}
+{% include 'netbox_dut/onboard/_head.html' with power_type_keys=form.power_type_keys %}
+{% include 'netbox_dut/onboard/_progress.html' %}
+<form method="post" class="dut-wizard" novalidate>
+  {% csrf_token %}
+  <div class="card">
+    <h2 class="card-header">Step {{ number }} of 5: {{ title }}</h2>
+    <div class="card-body">
+      <p class="text-secondary">{{ intro }}</p>
+      {% if stale %}
+        <div class="alert alert-warning"><i class="mdi mdi-alert" aria-hidden="true"></i>
+          An earlier step changed, so check again: these answers may no longer fit. Press Next to confirm them.</div>
+      {% endif %}
+      {% if form.errors %}
+        <div class="alert alert-danger" role="alert"><i class="mdi mdi-close-circle" aria-hidden="true"></i>
+          Not saved yet: fix the {{ form.errors|length }} problem{{ form.errors|length|pluralize }} marked in red below, then press Next.</div>
+      {% endif %}
+      {% include 'netbox_dut/onboard/_messages.html' with notes=form.general_messages acks=form.acks %}
+      {% include "netbox_dut/onboard/_step_"|add:step|add:".html" %}
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+      {% if back_url %}<a href="{{ back_url }}" class="btn btn-outline-secondary"><i class="mdi mdi-chevron-left" aria-hidden="true"></i> Back</a>{% else %}<span></span>{% endif %}
+      <button type="submit" class="btn btn-primary">Next <i class="mdi mdi-chevron-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</form>
+{% endblock %}

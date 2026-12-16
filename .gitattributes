@@ -1,0 +1,5 @@
+# Not part of the plugin as deployed (`git archive` in infra deploy-netbox.yml).
+dev/ export-ignore
+tests/ export-ignore
+.github/ export-ignore
+docs/ export-ignore

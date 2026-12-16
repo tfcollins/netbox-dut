@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-dut"
+version = "0.3.2"
+description = "NetBox plugin: one diagram of everything cabled to a DUT (host PC, power, UART, JTAG, SD mux, Ethernet)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+# svgwrite and Django ship with NetBox; nothing extra is installed into its venv.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8", "svgwrite>=1.4"]
+
+[tool.setuptools.packages.find]
+include = ["netbox_dut*"]
+
+[tool.setuptools.package-data]
+netbox_dut = ["templates/netbox_dut/*.html", "templates/netbox_dut/onboard/*.html", "data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

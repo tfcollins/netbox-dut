@@ -1,0 +1,12 @@
+{% load form_helpers %}
+<div class="dut-mode">
+  {% include 'netbox_dut/onboard/_radio.html' with field=form.mode %}
+  <div class="dut-choice-block dut-mode-existing">
+    {% render_field form.device %}
+  </div>
+  <div class="dut-choice-block dut-mode-new">
+    {% render_field form.name %}
+    {% render_field form.device_type %}
+    {% render_field form.site %}
+  </div>
+</div>

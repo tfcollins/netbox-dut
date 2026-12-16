@@ -1,0 +1,51 @@
+# Public docs site: built by .github/workflows/docs.yml and published to
+# https://tfcollins.github.io/netbox-dut/ (GitHub Pages of this repo).
+# Everything under docs/ except superpowers/ is published. Keep real network details out of it.
+site_name: netbox-dut
+site_description: "NetBox plugin for a labgrid hardware lab: board wiring, setups, checks and proposals"
+site_url: https://tfcollins.github.io/netbox-dut/
+docs_dir: docs
+exclude_docs: |
+  superpowers/
+
+nav:
+  - Overview: README.md
+  - "Tutorial: add a board": tutorial-add-a-board.md
+  - Data model: data-model.md
+  - Agent and API: agent-and-api.md
+  - Operations: operations.md
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn

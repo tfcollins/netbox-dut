@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+dev/.env
+netbox-docker/
+site/
+docs/superpowers/
+.superpowers/

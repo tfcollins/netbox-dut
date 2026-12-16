@@ -1,0 +1,22 @@
+{% load form_helpers %}
+{% if form.missing_permissions %}
+  <div class="alert alert-danger" role="alert">
+    <i class="mdi mdi-lock" aria-hidden="true"></i>
+    You are missing permissions this wizard needs. Ask an administrator for:
+    <ul class="mb-0">{% for p in form.missing_permissions %}<li><code>{{ p }}</code></li>{% endfor %}</ul>
+  </div>
+{% endif %}
+{% render_field form.name %}
+{% render_field form.device_type %}
+<div class="row mb-3"><div class="col-sm-3"></div><div class="col" id="dut-type-ports">
+  {% if type_ports %}<div class="alert alert-info mb-0">{{ type_ports.text }}</div>{% endif %}
+</div></div>
+{% render_field form.carrier %}
+<datalist id="dut-carrier-values">{% for v in form.carrier_values %}<option value="{{ v }}">{% endfor %}</datalist>
+{% render_field form.chip %}
+<datalist id="dut-chip-values">{% for v in form.chip_values %}<option value="{{ v }}">{% endfor %}</datalist>
+{% render_field form.site %}
+{% render_field form.location %}
+{% render_field form.rack %}
+{% render_field form.role %}
+{% render_field form.runner_label %}

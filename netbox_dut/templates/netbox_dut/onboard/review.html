@@ -1,0 +1,38 @@
+{% extends 'base/layout.html' %}
+
+{% block title %}Add board: Review{% endblock %}
+
+{% block content %}
+{% include 'netbox_dut/onboard/_head.html' %}
+{% include 'netbox_dut/onboard/_progress.html' %}
+<div class="card">
+  <h2 class="card-header">Step 5 of 5: Review</h2>
+  <div class="card-body">
+    <p class="text-secondary">{{ intro }}</p>
+    {% if acked %}
+      <h3 class="fs-4">Warnings you acknowledged</h3>
+      {% for m in acked %}
+        <div class="alert alert-warning dut-acked"><i class="mdi mdi-alert" aria-hidden="true"></i> {{ m.text }}{% if m.link %} <a href="{{ m.link }}">Open it</a>{% endif %}</div>
+      {% endfor %}
+    {% endif %}
+    {% for m in notes %}
+      <div class="alert alert-info dut-review-note"><i class="mdi mdi-information" aria-hidden="true"></i> {{ m.text }}</div>
+    {% endfor %}
+    <h3 class="fs-4">Create will</h3>
+    <ol class="dut-plan">
+      {% for a in actions %}<li class="mb-1">{{ a }}</li>{% endfor %}
+    </ol>
+    <p class="text-secondary small mb-0">Everything is written in one go: if any part fails, nothing is kept.
+      The board starts in state Onboarding until the PC side is set up.</p>
+  </div>
+  <div class="card-footer d-flex justify-content-between">
+    <a href="{{ back_url }}" class="btn btn-outline-secondary"><i class="mdi mdi-chevron-left" aria-hidden="true"></i> Back</a>
+    <form method="post" action="{% url 'plugins:netbox_dut:add_board_create' %}"
+          onsubmit="this.querySelector('button[type=submit]').disabled = true">
+      {% csrf_token %}
+      <input type="hidden" name="digest" value="{{ digest }}">
+      <button type="submit" class="btn btn-green" id="dut-create"><i class="mdi mdi-check-bold" aria-hidden="true"></i> Create</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

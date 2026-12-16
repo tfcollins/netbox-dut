@@ -1,0 +1,170 @@
+{
+  "report_version": 1,
+  "host": "bench2",
+  "agent_version": "0.0.0+test",
+  "hardware": {
+    "serial": [
+      {
+        "link": "/dev/serial/by-id/usb-Silicon_Labs_CP2108_Quad_USB_to_UART_Bridge_Controller_0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5-if00-port0",
+        "tty": "/dev/ttyUSB0",
+        "adapter": "Silicon Labs CP2108 Quad USB to UART Bridge Controller",
+        "serial": "0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5",
+        "used_by": ""
+      },
+      {
+        "link": "/dev/serial/by-id/usb-Silicon_Labs_CP2108_Quad_USB_to_UART_Bridge_Controller_0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5-if01-port0",
+        "tty": "/dev/ttyUSB1",
+        "adapter": "Silicon Labs CP2108 Quad USB to UART Bridge Controller",
+        "serial": "0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5",
+        "used_by": "/etc/labgrid/exporter/bench2.yaml"
+      }
+    ],
+    "jtag": [
+      {
+        "name": "Digilent JTAG-SMT2NC",
+        "usb_id": "0403:6014",
+        "serial": "210300000A01"
+      }
+    ],
+    "sdmuxes": [
+      {
+        "serial": "000000001234",
+        "sg": "/dev/sg0",
+        "disk": "/dev/disk/by-id/usb-LinuxAut_sdmux_HS-SD_MMC_000000001234-0:0",
+        "used_by": "/etc/labgrid/exporter/bench2.yaml"
+      }
+    ],
+    "vivado": [
+      {
+        "path": "/tools/Xilinx/Vivado/2023.2",
+        "xsdb": true
+      }
+    ],
+    "jtag_users": [
+      "/etc/labgrid/exporter/bench2.yaml"
+    ],
+    "sdmux_users": [
+      "/etc/labgrid/exporter/bench2.yaml"
+    ]
+  },
+  "configs": [
+    {
+      "path": "/etc/labgrid/exporter/bench2.yaml",
+      "exporter": "bench2",
+      "groups": [
+        "bench2"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "board": "bench2",
+      "level": 1,
+      "status": "drift",
+      "items": [
+        {
+          "kind": "netbox",
+          "item": "missing",
+          "status": "pass",
+          "message": "NetBox has every field and connection the setup needs"
+        },
+        {
+          "kind": "config",
+          "item": "RawSerialPort",
+          "status": "drift",
+          "message": "rendered port /dev/serial/by-id/usb-Silicon_Labs_CP2108_Quad_USB_to_UART_Bridge_Controller_0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5-if00-port0, deployed port /dev/serial/by-id/usb-Silicon_Labs_CP2108_Quad_USB_to_UART_Bridge_Controller_0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5-if01-port0"
+        },
+        {
+          "kind": "tags",
+          "item": "hdl-config",
+          "status": "pass",
+          "message": "place tag matches the board spec"
+        },
+        {
+          "kind": "place",
+          "item": "bench2",
+          "status": "pass",
+          "message": "place exists and has matches"
+        },
+        {
+          "kind": "catalog",
+          "item": "ad9081",
+          "status": "pass",
+          "message": "chip ad9081 and carrier zcu102 are in the coordinator catalog"
+        }
+      ]
+    },
+    {
+      "board": "bench2",
+      "level": 2,
+      "status": "unknown",
+      "items": [
+        {
+          "kind": "uart",
+          "item": "Console",
+          "status": "pass",
+          "message": "/dev/serial/by-id/usb-Silicon_Labs_CP2108_Quad_USB_to_UART_Bridge_Controller_0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5-if00-port0 is on the host"
+        },
+        {
+          "kind": "sd",
+          "item": "SD",
+          "status": "pass",
+          "message": "SD mux 000000001234 is on the host"
+        },
+        {
+          "kind": "power",
+          "item": "Power 1",
+          "status": "unknown",
+          "message": "not checked in phase 1"
+        },
+        {
+          "kind": "coordinator",
+          "item": "bench2",
+          "status": "pass",
+          "message": "every resource of group bench2 is available"
+        }
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "board": "bench2",
+      "kind": "set-serial-path",
+      "fingerprint": "acd8fb9815b6fa383515e63865b2c8912630a47889c6ecc0aaa57e59e916baf8",
+      "summary": "Set labgrid_serial_path on console-pc / bench2-uart to the port the host exports",
+      "found": {
+        "serial_path": "/dev/serial/by-id/usb-Silicon_Labs_CP2108_Quad_USB_to_UART_Bridge_Controller_0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5-if01-port0"
+      },
+      "netbox": {
+        "serial_path": "/dev/serial/by-id/usb-Silicon_Labs_CP2108_Quad_USB_to_UART_Bridge_Controller_0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5-if00-port0"
+      },
+      "ops": [
+        {
+          "op": "set_custom_field",
+          "model": "dcim.consoleserverport",
+          "id": 412,
+          "field": "labgrid_serial_path",
+          "before": "/dev/serial/by-id/usb-Silicon_Labs_CP2108_Quad_USB_to_UART_Bridge_Controller_0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5-if00-port0",
+          "after": "/dev/serial/by-id/usb-Silicon_Labs_CP2108_Quad_USB_to_UART_Bridge_Controller_0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5-if01-port0"
+        }
+      ],
+      "applicable": true
+    },
+    {
+      "board": "bench2",
+      "kind": "missing-connection",
+      "fingerprint": "4a303c2fbe2f8ef703068f966229e371507550f4a4dd505eb6448c4e7390e4fb",
+      "summary": "Exporter config bench2 uses a JTAG cable (0403:6014 210300000A01) but NetBox has no JTAG connection for bench2",
+      "found": {
+        "kind": "jtag",
+        "usb_id": "0403:6014",
+        "serial": "210300000A01"
+      },
+      "netbox": {
+        "jtag": null
+      },
+      "ops": [],
+      "applicable": false
+    }
+  ]
+}

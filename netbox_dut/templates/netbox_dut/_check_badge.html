@@ -1,0 +1,1 @@
+{% if c.status == "pass" %}<span class="badge text-bg-green">Pass</span>{% elif c.status == "drift" %}<span class="badge text-bg-orange">Drift</span>{% elif c.status == "fail" %}<span class="badge text-bg-red">Fail</span>{% else %}<span class="badge text-bg-gray">Unknown</span>{% endif %}

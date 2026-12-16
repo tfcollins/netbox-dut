@@ -1,0 +1,20 @@
+{# Page header, progress bar and flash messages shared by every step. #}
+<style>
+  .dut-steps .dut-step { display: inline-flex; align-items: center; }
+  .dut-card { cursor: pointer; }
+  .dut-card.dut-unfit { opacity: .6; }
+  .dut-card:has(input[type=radio]:checked) { border-color: var(--tblr-primary); box-shadow: 0 0 0 1px var(--tblr-primary); opacity: 1; }
+  .dut-when-checked { display: none; }
+  .dut-card:has(input[type=radio]:checked) .dut-when-checked { display: block; }
+  .dut-choice-block { display: none; }
+  .dut-mode:has(input[value=existing]:checked) .dut-mode-existing,
+  .dut-mode:has(input[value=new]:checked) .dut-mode-new,
+  .dut-mode:has(input[value=outlet]:checked) .dut-mode-outlet { display: block; }
+  .dut-new-mux, .dut-new-mux-typed { display: none; }
+  .dut-section-sd:has(#dut-sd-mux option[data-new-mux]:checked) .dut-new-mux,
+  .dut-section-sd:has(#dut-sd-mux option[value="__new__"]:checked) .dut-new-mux-typed { display: block; }
+  .dut-plug-type { display: none; }
+  {% for t in power_type_keys %}
+  .dut-plug:has(#dut-power-type option[value="{{ t }}"]:checked) .dut-plug-type-{{ t }} { display: block; }
+  {% endfor %}
+</style>

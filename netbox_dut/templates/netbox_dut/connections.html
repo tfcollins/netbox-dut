@@ -1,0 +1,71 @@
+{% extends 'generic/object.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row mb-3">
+  <div class="col col-12">
+    <div class="card">
+      <h2 class="card-header d-flex justify-content-between align-items-center">
+        {% trans "Connections" %}
+        <a href="?format=svg" class="btn btn-sm btn-outline-secondary">
+          <i class="mdi mdi-download"></i> {% trans "Download SVG" %}
+        </a>
+      </h2>
+      <div class="card-body" style="overflow-x: auto;">
+        {% if not diagram.peers and not diagram.unconnected %}
+          <div class="text-muted">{% trans "Nothing is cabled to this device." %}</div>
+        {% else %}
+          <div class="ndut-wrap" style="min-width: 860px; max-width: 1300px; margin: 0 auto;">{{ svg }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mb-3">
+  <div class="col col-12 col-lg-6">
+    {% include "netbox_dut/_board_panel.html" %}
+  </div>
+</div>
+<div class="row mb-3">
+  <div class="col col-12">
+    <div class="card">
+      <h2 class="card-header">{% trans "Ports" %}</h2>
+      <div class="table-responsive">
+        <table class="table table-hover attr-table">
+          <thead>
+            <tr>
+              <th>{% trans "Kind" %}</th>
+              <th>{% trans "Port" %}</th>
+              <th>{% trans "Via" %}</th>
+              <th>{% trans "Device" %}</th>
+              <th>{% trans "Far port" %}</th>
+              <th>{% trans "Detail" %}</th>
+              <th>{% trans "Cable" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for peer in diagram.peers %}{% for e in peer.edges %}
+            <tr>
+              <td>{% for k, label in kind_labels.items %}{% if k == e.kind %}{{ label }}{% endif %}{% endfor %}{% if e.state != 'connected' %} <span class="badge text-bg-secondary">{{ e.state }}</span>{% endif %}</td>
+              <td>{% if e.dut_port_url %}<a href="{{ e.dut_port_url }}">{{ e.dut_port }}</a>{% else %}{{ e.dut_port }}{% endif %}</td>
+              <td>{{ e.via_text|default:"—" }}</td>
+              <td>{% if peer.url %}<a href="{{ peer.url }}">{{ peer.name }}</a>{% else %}{{ peer.name }}{% endif %}</td>
+              <td>{% if e.far_port_url %}<a href="{{ e.far_port_url }}">{{ e.far_port }}</a>{% else %}{{ e.far_port|default:"—" }}{% endif %}</td>
+              <td><code>{{ e.detail|default:"" }}</code></td>
+              <td>{% if e.cable_url %}<a href="{{ e.cable_url }}">{{ e.cable }}</a>{% else %}{{ e.cable|default:"—" }}{% endif %}</td>
+            </tr>
+            {% endfor %}{% endfor %}
+            {% for l in diagram.unconnected %}
+            <tr class="text-muted">
+              <td>{% trans "Not connected" %}</td>
+              <td>{% if l.port_url %}<a href="{{ l.port_url }}">{{ l.port }}</a>{% else %}{{ l.port }}{% endif %}</td>
+              <td colspan="5">—</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

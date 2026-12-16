@@ -1,0 +1,14 @@
+{% load humanize %}
+{% for c in checks %}
+  <tr>
+    <th scope="row">Check {{ c.level }}</th>
+    <td>{% include "netbox_dut/_check_badge.html" %}
+      <span class="text-muted ms-1" title="{{ c.checked_at }}">{{ c.checked_at|naturaltime }}</span>
+      {% for i in c.items %}{% if i.status != "pass" %}
+      <div class="small"><span class="text-muted">{{ i.kind }}:</span> {{ i.item }} <span class="text-muted">&mdash; {{ i.message }}</span></div>
+      {% endif %}{% endfor %}
+    </td>
+  </tr>
+{% empty %}
+  <tr><th scope="row">Checks</th><td class="text-muted">Not checked yet</td></tr>
+{% endfor %}

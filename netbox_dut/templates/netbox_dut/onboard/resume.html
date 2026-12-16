@@ -1,0 +1,20 @@
+{% extends 'base/layout.html' %}
+
+{% block title %}Add board{% endblock %}
+
+{% block content %}
+<div class="card dut-resume">
+  <h2 class="card-header">Add board</h2>
+  <div class="card-body">
+    <p class="mb-0">You have an unfinished board <strong>{{ name }}</strong> (step {{ number }} of 5: {{ title }}).
+      Continue where you left off, or start over to clear it and add another board.</p>
+  </div>
+  <div class="card-footer d-flex gap-2">
+    <a href="{{ continue_url }}" class="btn btn-primary" id="dut-continue">Continue <i class="mdi mdi-chevron-right" aria-hidden="true"></i></a>
+    <form method="post" action="{% url 'plugins:netbox_dut:add_board_reset' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-danger" id="dut-start-over"><i class="mdi mdi-restart" aria-hidden="true"></i> Start over</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

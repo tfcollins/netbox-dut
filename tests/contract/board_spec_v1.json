@@ -1,0 +1,92 @@
+{
+  "spec_version": 1,
+  "board": "bench2",
+  "device_id": 42,
+  "state": "active",
+  "managed": false,
+  "setup": {
+    "slug": "soc-sdmux",
+    "template": "soc-sdmux",
+    "boot_strategy": "BootFPGASoC",
+    "required": [
+      "power",
+      "uart",
+      "sd",
+      "ethernet"
+    ],
+    "defaults": {}
+  },
+  "exporter_host": "bench2-host",
+  "carrier": "zcu102",
+  "chip": "ad9081",
+  "target_ip": "192.0.2.157",
+  "connections": {
+    "power": [
+      {
+        "dut_port": "Power 1",
+        "device": "pdu-homeassistant",
+        "device_id": 21,
+        "outlet": "Outlet 4",
+        "outlets": 8,
+        "settings": {
+          "type": "homeassistant",
+          "entity_id": "switch.lab_outlet_4"
+        }
+      }
+    ],
+    "uart": {
+      "dut_port": "Console",
+      "device": "console-pc",
+      "port": "bench2-uart",
+      "port_id": 412,
+      "serial_path": "/dev/serial/by-id/usb-Silicon_Labs_CP2108_Quad_USB_to_UART_Bridge_Controller_0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5-if00-port0"
+    },
+    "jtag": null,
+    "sd": {
+      "dut_port": "SD",
+      "device": "sdmux-bench2",
+      "device_id": 23,
+      "serial": "000000001234",
+      "settings": {
+        "sdmux_path": "/dev/sg0",
+        "boot_partition": "/dev/disk/by-id/usb-LinuxAut_sdmux_HS-SD_MMC_000000001234-0:0-part1"
+      }
+    },
+    "ethernet": [
+      {
+        "dut_port": "eth0",
+        "far": "lab-switch"
+      }
+    ]
+  },
+  "template_vars": {},
+  "boot_files": {
+    "kuiper_release": "2023_R2_P1",
+    "kuiper_bootbin": "release:zynqmp-zcu102-rev10-ad9081/m8_l4/BOOT.BIN",
+    "kuiper_devicetree": "release:zynqmp-zcu102-rev10-ad9081/m8_l4/m8_l4_vcxo122p88/system.dtb",
+    "kuiper_kernel": "release:zynqmp-common/Image"
+  },
+  "tags": {
+    "hdl-config": "m8_l4_vcxo122p88",
+    "boot-strategy": "BootFPGASoC",
+    "carrier": "zcu102",
+    "daughter-board": "ad9081",
+    "runner": "hw-bench",
+    "board-location": "lab"
+  },
+  "missing": [],
+  "board_record": {
+    "setup": "soc-sdmux",
+    "exporter_host": "bench2-host",
+    "state": "active",
+    "extra_tags": {
+      "hdl-config": "m8_l4_vcxo122p88"
+    },
+    "template_vars": {},
+    "kuiper_release": "2023_R2_P1",
+    "kuiper_bootbin": "release:zynqmp-zcu102-rev10-ad9081/m8_l4/BOOT.BIN",
+    "kuiper_devicetree": "release:zynqmp-zcu102-rev10-ad9081/m8_l4/m8_l4_vcxo122p88/system.dtb",
+    "kuiper_kernel": "release:zynqmp-common/Image"
+  },
+  "hash": "sha256:98d5e3f0d98a42629b6a295a8dbd5e38ca05e68e63f5fe407ba38db1f8497cb8"
+}

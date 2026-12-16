@@ -1,0 +1,72 @@
+{% extends 'generic/object.html' %}
+
+{% block control-buttons %}
+{% if object.state == "onboarding" %}<a class="btn btn-primary" href="{% url 'plugins:netbox_dut:board_finish' pk=object.pk %}"><i class="mdi mdi-flag-checkered" aria-hidden="true"></i> Finish setup</a>{% endif %}
+{{ block.super }}
+{% endblock control-buttons %}
+
+{% block content %}
+<div class="row mb-3">
+  <div class="col col-12 col-lg-6">
+    <div class="card">
+      <h2 class="card-header">Board</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">Device</th><td><a href="{{ object.device.get_absolute_url }}">{{ object.device }}</a>
+          <a class="ms-2 small" href="{% url 'dcim:device_dut_connections' pk=object.device.pk %}">Connections</a></td></tr>
+        <tr><th scope="row">Setup</th><td>{% if object.setup %}<a href="{{ object.setup.get_absolute_url }}">{{ object.setup }}</a>{% else %}&mdash;{% endif %}</td></tr>
+        <tr><th scope="row">State</th><td>{{ object.get_state_display }}</td></tr>
+        <tr><th scope="row">Exporter host</th><td>{% if object.exporter_host %}<a href="{{ object.exporter_host.get_absolute_url }}">{{ object.exporter_host }}</a>{% else %}&mdash;{% endif %}</td></tr>
+        <tr><th scope="row">Kuiper release</th><td>{{ object.kuiper_release|default:"—" }}</td></tr>
+        <tr><th scope="row">Boot.bin</th><td>{{ object.kuiper_bootbin|default:"—" }}</td></tr>
+        <tr><th scope="row">Devicetree</th><td>{{ object.kuiper_devicetree|default:"—" }}</td></tr>
+        <tr><th scope="row">Kernel</th><td>{{ object.kuiper_kernel|default:"—" }}</td></tr>
+        {% if coordinator_place_url %}<tr><th scope="row">Coordinator</th><td><a href="{{ coordinator_place_url }}" target="_blank" rel="noopener">Place {{ object.device.name }}</a></td></tr>{% endif %}
+      </table>
+    </div>
+    <div class="card" id="dut-apply-panel">
+      <h2 class="card-header">Apply</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">Managed</th><td>{% if object.managed %}Yes{% elif object.apply_status == "pending" %}No <span class="text-muted">(Stopping: the agent is reverting it)</span>{% elif object.apply_status == "failed" %}No <span class="text-muted">(Stop managing failed: press Manage, then Stop managing to retry)</span>{% else %}No{% endif %}</td></tr>
+        <tr><th scope="row">Status</th><td><span class="badge text-bg-{{ apply_color }}">{{ object.get_apply_status_display }}</span></td></tr>
+        <tr><th scope="row">Message</th><td>{{ object.apply_message|default:"—" }}</td></tr>
+        <tr><th scope="row">Applied hash</th><td>{% if object.applied_hash %}<code class="text-break">{{ object.applied_hash }}</code>{% else %}&mdash;{% endif %}</td></tr>
+        <tr><th scope="row">Applied at</th><td>{% if object.applied_at %}{{ object.applied_at|date:"Y-m-d H:i" }}{% else %}&mdash;{% endif %}</td></tr>
+      </table>
+      {% if can_change %}
+      <div class="card-footer">
+        {% if object.managed %}
+        <form method="post" action="{% url 'plugins:netbox_dut:board_unmanage' pk=object.pk %}" onsubmit="return confirm('Stop managing {{ object.device.name|escapejs }}? The agent stops updating its exporter config; a board adopted from a hand-written config gets that config back.');">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-danger btn-sm" id="dut-unmanage"><i class="mdi mdi-close-circle-outline" aria-hidden="true"></i> Stop managing</button>
+        </form>
+        {% else %}
+        <form method="post" action="{% url 'plugins:netbox_dut:board_manage' pk=object.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary btn-sm" id="dut-manage"><i class="mdi mdi-cog-sync-outline" aria-hidden="true"></i> Manage</button>
+        </form>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% include 'inc/panels/custom_fields.html' %}
+    {% include 'inc/panels/tags.html' %}
+  </div>
+  <div class="col col-12 col-lg-6">
+    <div class="card">
+      <h2 class="card-header">Checks</h2>
+      <table class="table table-hover attr-table">{% include "netbox_dut/_checks.html" %}</table>
+    </div>
+    <div class="card">
+      <h2 class="card-header">Open proposals</h2>
+      <div class="list-group list-group-flush">
+        {% for p in open_proposals %}<a class="list-group-item" href="{{ p.get_absolute_url }}">{{ p.summary|default:p.fingerprint }}</a>
+        {% empty %}<div class="list-group-item text-muted">None</div>{% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-header">Template variables</h2>
+      <div class="card-body"><pre class="mb-0">{{ object.template_vars|default:"—" }}</pre></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

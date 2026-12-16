@@ -1,0 +1,24 @@
+# Paths are relative to netbox-docker/ (the first compose file).
+# Local dev NetBox: the same pinned image production runs, with the plugin mounted live.
+#   docker compose -p netbox-dut-dev -f netbox-docker/docker-compose.yml -f docker-compose.override.yml up -d
+x-image: &image docker.io/netboxcommunity/netbox:v4.7-5.1.1@sha256:3cf9d3bd77aa186233b84d0ea1cf1755581d5e5678fa7d86ec3be62f79d0c643
+x-plugin: &plugin
+  image: *image
+  environment:
+    PYTHONPATH: /opt/netbox-dut
+  volumes:
+    - ../plugins.py:/etc/netbox/config/plugins.py:ro
+    - ../../netbox_dut:/opt/netbox-dut/netbox_dut
+    - ../../tests:/opt/netbox-dut/tests:ro  # golden contract files for Django tests
+services:
+  netbox:
+    <<: *plugin
+    ports: ["127.0.0.1:8091:8080"]
+    environment:
+      PYTHONPATH: /opt/netbox-dut
+      SUPERUSER_NAME: admin
+      SUPERUSER_PASSWORD: admin
+      SUPERUSER_API_TOKEN: 0123456789abcdef0123456789abcdef01234567
+      SKIP_SUPERUSER: "false"
+  netbox-worker:
+    <<: *plugin

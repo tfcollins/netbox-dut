@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: unit (pytest)
+    # graph.py / render.py are pure Python, so no NetBox instance is needed here.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The agent side's copies of tests/contract/*.json; tests/test_contract_sync.py compares them.
+      - name: Check out labgrid-plugins main
+        uses: actions/checkout@v4
+        with:
+          repository: tfcollins/labgrid-plugins
+          path: .labgrid-plugins
+          sparse-checkout: tests/agent
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv pip install -e '.[test]'   # setup-uv made and activated .venv
+      - name: Run unit tests
+        env:
+          LABGRID_PLUGINS_REPO: ${{ github.workspace }}/.labgrid-plugins
+        run: uv run --no-sync pytest -q

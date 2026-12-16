@@ -1,0 +1,25 @@
+{% extends 'base/layout.html' %}
+
+{% block title %}DUT hosts{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 class="card-header">Hosts running the agent</h2>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead><tr><th>Host</th><th>Device</th><th>Agent version</th><th>Last seen</th></tr></thead>
+      <tbody>
+        {% for h in hosts %}
+        <tr>
+          <td>{{ h.scan.host }}</td>
+          <td>{% if h.scan.device %}<a href="{{ h.scan.device.get_absolute_url }}">{{ h.scan.device }}</a>{% else %}<span class="text-muted">&mdash;</span>{% endif %}</td>
+          <td>{{ h.scan.agent_version|default:"—" }}</td>
+          <td>{% if h.stale %}<span class="text-warning dut-host-stale" title="No report in the last 15 minutes"><i class="mdi mdi-alert"></i> {{ h.scan.scanned_at|timesince }} ago</span>{% else %}{{ h.scan.scanned_at|timesince }} ago{% endif %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-muted">No agent has reported yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

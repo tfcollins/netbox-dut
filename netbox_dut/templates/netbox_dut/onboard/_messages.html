@@ -1,0 +1,14 @@
+{# notes: rules.Message list. acks: acknowledged warning keys. Warnings render the ack_<key> checkbox. #}
+{% for m in notes %}
+  <div class="alert {% if m.level == 'error' %}alert-danger{% elif m.level == 'warning' %}alert-warning{% else %}alert-info{% endif %} dut-note dut-note-{{ m.level }}" role="{% if m.level == 'info' %}status{% else %}alert{% endif %}">
+    <i class="mdi {% if m.level == 'error' %}mdi-close-circle{% elif m.level == 'warning' %}mdi-alert{% else %}mdi-information{% endif %}" aria-hidden="true"></i>
+    {{ m.text }}
+    {% if m.link %} <a href="{{ m.link }}">Open it</a>{% endif %}
+    {% if m.level == 'warning' and m.key %}
+      <div class="form-check mt-2 mb-0">
+        <input class="form-check-input" type="checkbox" name="ack_{{ m.key }}" id="ack_{{ m.key }}" value="on"{% if m.key in acks %} checked{% endif %}>
+        <label class="form-check-label" for="ack_{{ m.key }}">I understand; continue anyway.</label>
+      </div>
+    {% endif %}
+  </div>
+{% endfor %}

@@ -1,0 +1,50 @@
+{% load humanize %}
+<div id="dut-finish-items"
+     hx-get="{% url 'plugins:netbox_dut:board_finish_items' pk=object.pk %}"
+     hx-trigger="every 30s" hx-swap="outerHTML">
+  <div class="card mb-3">
+    <h2 class="card-header">To do on {% if object.exporter_host %}{{ object.exporter_host }}{% else %}the support PC{% endif %}</h2>
+    <ol class="list-group list-group-flush list-unstyled">
+      {% for item in items %}
+        <li class="list-group-item dut-finish-item {% if item.done %}dut-done{% endif %}" data-key="{{ item.key }}">
+          <div class="d-flex align-items-start">
+            <span class="me-2 fs-4 lh-1 {% if item.done %}text-green{% else %}text-secondary{% endif %}">
+              {% if item.done %}<i class="mdi mdi-check-circle" aria-hidden="true"></i><span class="visually-hidden">Done</span>
+              {% else %}<i class="mdi mdi-circle-outline" aria-hidden="true"></i><span class="visually-hidden">To do</span>{% endif %}
+            </span>
+            <div>
+              <div class="fw-bold">{{ forloop.counter }}. {{ item.title }}</div>
+              <div class="text-secondary small">{{ item.detail }}
+                {% if item.key == "agent" and not item.done %}<a href="{{ agent_docs_url }}" target="_blank" rel="noopener">Agent install steps</a>{% endif %}
+              </div>
+              {% if item.command %}<div class="input-group input-group-sm mt-1">
+                <pre class="form-control mb-0 py-1" id="dut-cmd-{{ item.key }}"><code>{{ item.command }}</code></pre>
+                <button type="button" class="btn btn-outline-secondary copy-content" data-clipboard-target="#dut-cmd-{{ item.key }}" title="Copy"><i class="mdi mdi-content-copy" aria-hidden="true"></i><span class="visually-hidden">Copy</span></button>
+              </div>{% endif %}
+              {% if item.key == "checks" %}
+                <div class="mt-1">
+                  {% for c in checks %}
+                    <span class="me-3">Check {{ c.level }} {% include "netbox_dut/_check_badge.html" %}
+                      <span class="text-muted small" title="{{ c.checked_at }}">{{ c.checked_at|naturaltime }}</span></span>
+                  {% empty %}<span class="text-muted small">Not checked yet.</span>{% endfor %}
+                </div>
+                {% if checks and item.problems %}
+                  <div class="small mt-1">Still blocking Mark active:</div>
+                  <ul class="small mb-0 dut-blocking">{% for p in item.problems %}<li>{{ p }}</li>{% endfor %}</ul>
+                {% endif %}
+                {% if can_activate %}{% for note in unknown_notes %}<div class="text-muted small">{{ note }}</div>{% endfor %}{% endif %}
+              {% endif %}
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+  <form method="post" action="{% url 'plugins:netbox_dut:board_activate' pk=object.pk %}" class="d-flex align-items-center">
+    {% csrf_token %}
+    <button type="submit" id="dut-mark-active" class="btn btn-green" {% if not can_activate or not can_change %}disabled{% endif %}>
+      <i class="mdi mdi-check-bold" aria-hidden="true"></i> Mark active</button>
+    {% if not can_change %}<span class="text-secondary small ms-3">You need the change board permission to mark it active.</span>
+    {% elif not can_activate %}<span class="text-secondary small ms-3">Unlocks when every item of checks 1 and 2 passes; only power and, for a board with no chip, the catalog may stay unknown.</span>{% endif %}
+  </form>
+</div>

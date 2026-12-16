@@ -1,0 +1,13 @@
+{% extends 'base/layout.html' %}
+
+{% block title %}Finish setup: {{ object.device.name }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <h1 class="fs-2 mb-1">Finish setup: {{ object.device.name }}</h1>
+  <p class="text-secondary mb-0">The board is in NetBox. These steps happen on the support PC; each one ticks off by itself
+    when the agent's checks see it, and this page refreshes every 30 seconds.
+    <a href="{{ object.get_absolute_url }}">Open the board page</a>.</p>
+</div>
+{% include 'netbox_dut/onboard/_finish_items.html' %}
+{% endblock %}

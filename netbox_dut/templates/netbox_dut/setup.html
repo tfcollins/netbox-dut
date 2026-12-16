@@ -1,0 +1,35 @@
+{% extends 'generic/object.html' %}
+
+{% block content %}
+<div class="row mb-3">
+  <div class="col col-12 col-lg-6">
+    <div class="card">
+      <h2 class="card-header">Setup</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">Name</th><td>{{ object.name }}</td></tr>
+        <tr><th scope="row">Slug</th><td>{{ object.slug }}</td></tr>
+        <tr><th scope="row">Description</th><td>{{ object.description|default:"—" }}</td></tr>
+        <tr><th scope="row">Exporter template</th><td><code>{{ object.template }}</code></td></tr>
+        <tr><th scope="row">Boot strategy</th><td><code>{{ object.boot_strategy }}</code></td></tr>
+        <tr><th scope="row">Required</th><td>{{ object.required|join:", "|default:"—" }}</td></tr>
+        <tr><th scope="row">Optional</th><td>{{ object.optional|join:", "|default:"—" }}</td></tr>
+        <tr><th scope="row">Host needs</th><td>{{ object.host_needs|join:", "|default:"—" }}</td></tr>
+      </table>
+    </div>
+    {% include 'inc/panels/tags.html' %}
+  </div>
+  <div class="col col-12 col-lg-6">
+    <div class="card">
+      <h2 class="card-header">Boards using this setup</h2>
+      <div class="list-group list-group-flush">
+        {% for b in boards %}<a class="list-group-item" href="{{ b.get_absolute_url }}">{{ b }}</a>
+        {% empty %}<div class="list-group-item text-muted">None</div>{% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-header">Defaults</h2>
+      <div class="card-body"><pre class="mb-0">{{ object.defaults|default:"—" }}</pre></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
